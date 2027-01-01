@@ -1,0 +1,215 @@
+/* Neuro Solutions — violet glow on deep indigo-black (dark, default) + clean lavender-white light mode. Fonts Cairo / Tajawal. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* LIGHT MODE */
+  :root {
+    --background: 255 40% 97%;
+    --foreground: 258 45% 11%;
+    --header-fg-transparent: var(--foreground);
+    --primary-on-media: 266 95% 72%;
+    --primary-on-media-foreground: 258 60% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 258 45% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 258 45% 11%;
+
+    /* violet = primary action */
+    --primary: 262 80% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 258 40% 94%;
+    --secondary-foreground: 258 45% 11%;
+    --muted: 258 36% 94%;
+    --muted-foreground: 258 12% 38%;
+    --accent: 262 85% 94%;
+    --accent-foreground: 258 60% 20%;
+
+    --destructive: 0 78% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 160 84% 26%;
+    --success-foreground: 0 0% 100%;
+
+    --lime: 262 75% 46%;
+    --ember: 330 75% 46%;
+    --neon: 285 70% 44%;
+    --navy: 262 80% 93%;
+    --azure: 245 75% 50%;
+
+    --border: 258 25% 87%;
+    --input: 258 25% 87%;
+    --ring: 262 80% 52%;
+    --radius: 0.75rem;
+
+    --shadow-sm: 0 1px 2px 0 hsl(258 40% 14% / 0.06);
+    --shadow-md: 0 8px 16px -4px hsl(258 40% 14% / 0.10);
+    --shadow-lg: 0 20px 40px -8px hsl(258 40% 14% / 0.14);
+    --shadow-xl: 0 32px 64px -12px hsl(258 40% 14% / 0.18);
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.20), 0 8px 32px -8px hsl(var(--primary) / 0.35);
+
+    --font-sans: 'Tajawal', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: 'Cairo', 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+
+    --sidebar-background: 255 40% 98%;
+    --sidebar-foreground: 258 45% 15%;
+    --sidebar-primary: 262 80% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 258 40% 94%;
+    --sidebar-accent-foreground: 258 45% 11%;
+    --sidebar-border: 258 25% 87%;
+    --sidebar-ring: 262 80% 52%;
+  }
+
+  /* DARK MODE (default) */
+  .dark {
+    --background: 258 58% 4.5%;
+    --foreground: 255 40% 96%;
+    --primary-on-media: 266 95% 72%;
+    --primary-on-media-foreground: 258 60% 8%;
+
+    --card: 258 42% 8%;
+    --card-foreground: 255 40% 96%;
+    --popover: 258 42% 8.5%;
+    --popover-foreground: 255 40% 96%;
+
+    --primary: 262 90% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 258 34% 13%;
+    --secondary-foreground: 255 40% 96%;
+    --muted: 258 28% 13%;
+    --muted-foreground: 255 14% 70%;
+    --accent: 262 60% 26%;
+    --accent-foreground: 255 40% 97%;
+
+    --destructive: 4 86% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 158 70% 44%;
+    --success-foreground: 258 50% 5%;
+
+    --lime: 266 95% 74%;
+    --ember: 330 85% 66%;
+    --neon: 285 85% 70%;
+    --navy: 262 65% 22%;
+    --azure: 245 95% 74%;
+
+    --border: 258 28% 18%;
+    --input: 258 28% 18%;
+    --ring: 262 90% 66%;
+
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 8px 16px -4px hsl(0 0% 0% / 0.5);
+    --shadow-lg: 0 20px 40px -8px hsl(0 0% 0% / 0.6);
+    --shadow-xl: 0 32px 64px -12px hsl(0 0% 0% / 0.7);
+    --shadow-glow: 0 0 0 1px hsl(var(--primary) / 0.3), 0 8px 40px -8px hsl(var(--primary) / 0.5);
+
+    --sidebar-background: 258 48% 5.5%;
+    --sidebar-foreground: 255 32% 90%;
+    --sidebar-primary: 262 90% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 258 38% 11%;
+    --sidebar-accent-foreground: 255 40% 96%;
+    --sidebar-border: 258 28% 18%;
+    --sidebar-ring: 262 90% 66%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h1 { line-height: 1.15; }
+  h2 { line-height: 1.2; }
+  p { text-wrap: pretty; }
+  ::selection { background-color: hsl(var(--primary) / 0.3); color: hsl(var(--foreground)); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--muted-foreground) / 0.3); border-radius: 9999px; border: 2px solid transparent; background-clip: padding-box; }
+}
+
+@layer components {
+  .reveal { opacity: 1; }
+  .reveal-js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal-js .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* atmosphere: palette-tinted mesh behind hero-adjacent sections */
+  .atmosphere {
+    background-image:
+      radial-gradient(60% 50% at 85% 0%, hsl(var(--navy) / 0.6), transparent 70%),
+      radial-gradient(40% 40% at 10% 30%, hsl(var(--primary) / 0.14), transparent 70%),
+      radial-gradient(35% 35% at 70% 90%, hsl(var(--ember) / 0.08), transparent 70%);
+  }
+  .grain::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .outline-text { color: transparent; -webkit-text-stroke: 1.5px hsl(var(--lime)); }
+  .spin-slow { animation: spin-slow 28s linear infinite; }
+  .orb-spin { animation: orb-spin 36s linear infinite; }
+  .orb-drift { animation: orb-drift 9s ease-in-out infinite; }
+  .grid-floor {
+    background-image: linear-gradient(to right, hsl(var(--azure) / 0.18) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--azure) / 0.18) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+@keyframes orb-drift { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-14px) scale(1.03); } }
+
+/* luxury motion graphics */
+.aurora > :not(.absolute) { position: relative; z-index: 1; }
+.aurora::before { content: ''; position: absolute; z-index: 0; inset: -25%; pointer-events: none; filter: blur(40px); opacity: 0.8;
+  background: radial-gradient(34% 34% at 78% 22%, hsl(var(--primary) / 0.42), transparent 70%), radial-gradient(30% 30% at 18% 82%, hsl(var(--ember) / 0.26), transparent 70%), radial-gradient(24% 24% at 50% 50%, hsl(var(--azure) / 0.16), transparent 70%);
+  animation: aurora-a 20s ease-in-out infinite; }
+html:not(.dark) .aurora::before { opacity: 0.4; }
+.marquee-track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.marquee-rev { animation-direction: reverse; animation-duration: 55s; }
+.pulse-run { animation: pulse-run 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pulse-run { from { inset-inline-start: 0; } to { inset-inline-start: calc(100% - 7px); } }
+@keyframes aurora-a { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 50% { transform: translate(-4%, 3%) rotate(8deg) scale(1.12); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .pulse-run, .aurora::before { animation: none !important; }
+  .spin-slow, .orb-spin, .orb-drift, .animate-float { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* PLATFORM ON-MEDIA SCOPE (server-owned — keep this block) */
+.on-media {
+  --background: 0 0% 7%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 100%;
+  --primary: var(--primary-on-media, 0 0% 100%);
+  --primary-foreground: var(--primary-on-media-foreground, 0 0% 8%);
+  --secondary: 0 0% 16%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 16%;
+  --muted-foreground: 0 0% 82%;
+  --accent: 0 0% 20%;
+  --accent-foreground: 0 0% 100%;
+  --border: 0 0% 82%;
+  --input: 0 0% 82%;
+  --ring: 0 0% 100%;
+  color: hsl(var(--foreground));
+}
