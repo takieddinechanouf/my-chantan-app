@@ -6,7 +6,7 @@ Built with **[Chantan](https://chantan.studio)** — describe what you want, the
 
 - **Edit this project:** [open it in Chantan](https://chantan.studio/dashboard/project/666cc64e-f84f-4fe9-aa61-7e40285da39e)
 - **Live site:** [neurosolutions.dev](https://neurosolutions.dev)
-- **Repository:** `my-chantan-app` (private)
+- **Repository:** `takieddinechanouf/my-chantan-app` (private)
 
 ## How do I change this app?
 
@@ -22,7 +22,7 @@ You need [Node.js](https://nodejs.org) installed. Then:
 
 ```bash
 # 1. Clone this repository
-git clone https://github.com/<your-username>/my-chantan-app.git
+git clone https://github.com/takieddinechanouf/my-chantan-app.git
 
 # 2. Go into the folder
 cd my-chantan-app
